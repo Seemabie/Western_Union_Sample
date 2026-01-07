@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Analytics Portfolio | Seemab Hassan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2540;
+            --secondary: #1a4a6e;
+            --accent: #c9a962;
+            --accent-light: #e8d5a8;
+            --light: #f8f6f3;
+            --lighter: #fdfcfa;
+            --text: #2d3748;
+            --text-light: #64748b;
+            --green: #059669;
+            --green-light: #ecfdf5;
+            --red: #dc2626;
+            --red-light: #fef2f2;
+            --yellow: #d97706;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 300;
+            color: var(--text);
+            background: var(--lighter);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+            will-change: background-color, padding;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 37, 64, 0.97);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 0.875rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            will-change: width;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(201, 169, 98, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(201, 169, 98, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 60M0 30L60 30' stroke='rgba(255,255,255,0.02)' stroke-width='1'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 2rem;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(201, 169, 98, 0.15);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 0.01em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-credentials {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-scroll {
+        }
+
+        .scroll-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(201, 169, 98, 0.1);
+            border: 1px solid rgba(201, 169, 98, 0.2);
+            border-radius: 50px;
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Experience Box */
+        .exp-box {
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.03) 0%, rgba(26, 74, 110, 0.05) 100%);
+            border: 1px solid rgba(10, 37, 64, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .exp-box-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(10, 37, 64, 0.1);
+        }
+
+        .exp-box-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .exp-box-title {
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .exp-col h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .exp-col p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .exp-col strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* KPI Section */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .kpi-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform: translateZ(0);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px) translateZ(0);
+            box-shadow: 0 12px 40px rgba(10, 37, 64, 0.1);
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+
+        .kpi-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.25rem 0.625rem;
+            border-radius: 50px;
+        }
+
+        .kpi-change.up {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .kpi-change.down {
+            background: var(--red-light);
+            color: var(--red);
+        }
+
+        /* Charts */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .chart-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+            contain: content;
+        }
+
+        .chart-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Static Line Chart */
+        .static-line-chart {
+            height: 220px;
+            position: relative;
+            padding: 20px 0;
+        }
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .legend-dot.mexico { background: #0a2540; }
+        .legend-dot.philippines { background: #1a4a6e; }
+        .legend-dot.india { background: #c9a962; }
+        .chart-area {
+            height: 180px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 10px;
+            border-left: 1px solid rgba(10, 37, 64, 0.1);
+            border-bottom: 1px solid rgba(10, 37, 64, 0.1);
+            position: relative;
+        }
+        .chart-y-labels {
+            position: absolute;
+            left: -45px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        .chart-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+        }
+        .chart-bars {
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 150px;
+        }
+        .chart-bar {
+            width: 8px;
+            border-radius: 4px 4px 0 0;
+        }
+        .chart-bar.mexico { background: #0a2540; }
+        .chart-bar.philippines { background: #1a4a6e; }
+        .chart-bar.india { background: #c9a962; }
+        .chart-x-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        /* Static Donut Chart */
+        .static-donut {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .donut-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #0a2540 0deg 162deg,
+                #1a4a6e 162deg 277.2deg,
+                #c9a962 277.2deg 360deg
+            );
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .donut-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 50%;
+        }
+        .donut-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+        }
+        .donut-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .donut-legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .donut-legend-dot.strategic { background: #0a2540; }
+        .donut-legend-dot.regional { background: #1a4a6e; }
+        .donut-legend-dot.independent { background: #c9a962; }
+
+        /* Static Bar Chart */
+        .static-bar-chart {
+            height: 200px;
+            padding: 20px 0;
+        }
+        .bar-chart-area {
+            height: 160px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 10px;
+            border-left: 1px solid rgba(10, 37, 64, 0.1);
+            border-bottom: 1px solid rgba(10, 37, 64, 0.1);
+        }
+        .bar-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        .bar-value {
+            width: 32px;
+            background: rgba(10, 37, 64, 0.7);
+            border-radius: 4px 4px 0 0;
+        }
+
+        /* Data Table */
+        .table-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+            contain: content;
+        }
+
+        .table-header {
+            padding: 1.25rem 1.75rem;
+            border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            font-weight: 500;
+            background: var(--light);
+        }
+
+        td {
+            padding: 1rem 1.75rem;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(10, 37, 64, 0.06);
+        }
+
+        tr:hover td {
+            background: rgba(201, 169, 98, 0.03);
+        }
+
+        .corridor {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .corridor-flags {
+            font-size: 1.1rem;
+        }
+
+        .corridor-name {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .mono {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .badge.green {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .badge.yellow {
+            background: #fffbeb;
+            color: var(--yellow);
+        }
+
+        .badge.red {
+            background: var(--red-light);
+            color: var(--red);
+        }
+
+        .trend {
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .trend.up { color: var(--green); }
+        .trend.down { color: var(--red); }
+
+        /* Recommendations Section */
+        .rec-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .rec-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .rec-card:hover {
+            box-shadow: 0 12px 40px rgba(10, 37, 64, 0.1);
+        }
+
+        .rec-header {
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--light);
+            border-bottom: 1px solid rgba(10, 37, 64, 0.06);
+        }
+
+        .rec-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .rec-num.p1 { background: var(--primary); color: var(--accent); }
+        .rec-num.p2 { background: var(--secondary); color: var(--accent-light); }
+        .rec-num.p3 { background: rgba(10, 37, 64, 0.7); color: var(--accent-light); }
+
+        .rec-title {
+            flex: 1;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .rec-impact {
+            font-weight: 600;
+            color: var(--green);
+            font-size: 0.95rem;
+        }
+
+        .rec-body {
+            padding: 1.75rem;
+        }
+
+        .rec-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .rec-metric {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .rec-metric-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .rec-metric-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .rec-rationale {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .rec-rationale strong {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* AB Test Section */
+        .ab-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .ab-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+        }
+
+        .ab-header {
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light);
+            border-bottom: 1px solid rgba(10, 37, 64, 0.06);
+        }
+
+        .ab-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .ab-body {
+            padding: 1.75rem;
+        }
+
+        .ab-variants {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .variant {
+            padding: 1.25rem;
+            border: 2px solid rgba(10, 37, 64, 0.1);
+            border-radius: 12px;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .variant.control {
+            border-color: var(--text-light);
+        }
+
+        .variant.treatment {
+            border-color: var(--secondary);
+        }
+
+        .variant.winner {
+            border-color: var(--green);
+            background: var(--green-light);
+        }
+
+        .variant-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .variant-label.winner-text {
+            color: var(--green);
+        }
+
+        .variant-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(10, 37, 64, 0.05);
+        }
+
+        .variant-row:last-child {
+            border-bottom: none;
+        }
+
+        .variant-row span:first-child {
+            color: var(--text-light);
+        }
+
+        .variant-row span:last-child {
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .ab-result {
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .ab-result.running {
+            background: rgba(26, 74, 110, 0.08);
+            color: var(--secondary);
+        }
+
+        .ab-result.success {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .ab-result strong {
+            font-weight: 600;
+        }
+
+        /* Team Section */
+        .team-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 20px rgba(10, 37, 64, 0.06);
+            border: 1px solid rgba(10, 37, 64, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transform: translateZ(0);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px) translateZ(0);
+            box-shadow: 0 12px 40px rgba(10, 37, 64, 0.1);
+        }
+
+        .team-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--primary);
+        }
+
+        .team-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .team-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .team-requests {
+            border-top: 1px solid rgba(10, 37, 64, 0.08);
+            padding-top: 1rem;
+        }
+
+        .request {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.625rem 0;
+            font-size: 0.85rem;
+        }
+
+        .request-text {
+            color: var(--text-light);
+        }
+
+        /* Executive Summary */
+        .exec-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(201, 169, 98, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(201, 169, 98, 0.08) 0%, transparent 50%);
+        }
+
+        .exec-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .exec-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .exec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .exec-date {
+            font-size: 0.85rem;
+            color: var(--accent-light);
+        }
+
+        .exec-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .exec-metric {
+            text-align: center;
+        }
+
+        .exec-metric-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .exec-metric-value.green { color: #6ee7b7; }
+        .exec-metric-value.red { color: #fca5a5; }
+        .exec-metric-value.gold { color: var(--accent); }
+
+        .exec-metric-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .exec-points {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .exec-points h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .exec-point {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.875rem;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
+        }
+
+        .exec-bullet {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-top: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .exec-point strong {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* No animations - everything visible */
+        .reveal {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            padding: 3rem 5%;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .footer-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .chart-grid { grid-template-columns: 1fr; }
+            .exec-metrics { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .exp-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .ab-variants { grid-template-columns: 1fr; }
+            .rec-metrics { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .exec-metrics { grid-template-columns: 1fr; }
+            section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">Seemab Hassan</a>
+        <ul class="nav-links">
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#analysis">Analysis</a></li>
+            <li><a href="#recommendations">Recommendations</a></li>
+            <li><a href="#testing">A/B Testing</a></li>
+            <li><a href="#collaboration">Collaboration</a></li>
+            <li><a href="#executive">Executive</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <h1>Pricing Analytics Portfolio</h1>
+            <p class="hero-credentials">Senior Analyst, Retail Pricing Strategy</p>
+            <p class="hero-subtitle">Demonstrating how 5+ years of pricing, forecasting, and analytics experience at NSK Petroleum directly transfers to Western Union's North America retail pricing challenges.</p>
+            <div class="hero-scroll">
+                <div class="scroll-indicator">
+                    <span>Explore</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="section-header">
+            <span class="section-label reveal">Pricing Models & Dashboards</span>
+            <h2 class="section-title reveal">Real-Time Performance Monitoring</h2>
+            <p class="section-subtitle reveal">Track corridor performance, fees, and margins across the North America retail network</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Built scalable pricing models and dashboards across 25+ product categories</strong> tracking fuel grades, lubricants, and wholesale distribution. Automated reporting using Excel and SQL, saving 20+ hours/week.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same framework: <strong>25+ petroleum categories → 200+ money transfer corridors</strong>. Instead of fuel margins by region, I'd track transfer fees and FX spreads by corridor. Same tools, same logic, different data.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card reveal">
+                <div class="kpi-label">Transaction Volume</div>
+                <div class="kpi-value">$847.3M</div>
+                <span class="kpi-change up">↑ 8.2%</span>
+            </div>
+            <div class="kpi-card reveal">
+                <div class="kpi-label">Fee Revenue</div>
+                <div class="kpi-value">$42.8M</div>
+                <span class="kpi-change up">↑ 5.4%</span>
+            </div>
+            <div class="kpi-card reveal">
+                <div class="kpi-label">Avg Transaction</div>
+                <div class="kpi-value">$412</div>
+                <span class="kpi-change down">↓ 2.1%</span>
+            </div>
+            <div class="kpi-card reveal">
+                <div class="kpi-label">Blended Margin</div>
+                <div class="kpi-value">5.05%</div>
+                <span class="kpi-change up">↑ 0.3%</span>
+            </div>
+        </div>
+
+        <div class="chart-grid">
+            <div class="chart-card reveal">
+                <h3 class="chart-title">Monthly Volume by Top Corridors</h3>
+                <div class="static-line-chart">
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-dot mexico"></span> Mexico</div>
+                        <div class="legend-item"><span class="legend-dot philippines"></span> Philippines</div>
+                        <div class="legend-item"><span class="legend-dot india"></span> India</div>
+                    </div>
+                    <div class="chart-area">
+                        <div class="chart-y-labels">
+                            <span>$320M</span>
+                            <span>$240M</span>
+                            <span>$160M</span>
+                            <span>$80M</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 115px;"></div>
+                                <div class="chart-bar philippines" style="height: 60px;"></div>
+                                <div class="chart-bar india" style="height: 73px;"></div>
+                            </div>
+                            <span class="chart-x-label">Aug</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 121px;"></div>
+                                <div class="chart-bar philippines" style="height: 63px;"></div>
+                                <div class="chart-bar india" style="height: 74px;"></div>
+                            </div>
+                            <span class="chart-x-label">Sep</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 128px;"></div>
+                                <div class="chart-bar philippines" style="height: 67px;"></div>
+                                <div class="chart-bar india" style="height: 76px;"></div>
+                            </div>
+                            <span class="chart-x-label">Oct</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 135px;"></div>
+                                <div class="chart-bar philippines" style="height: 69px;"></div>
+                                <div class="chart-bar india" style="height: 75px;"></div>
+                            </div>
+                            <span class="chart-x-label">Nov</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 143px;"></div>
+                                <div class="chart-bar philippines" style="height: 71px;"></div>
+                                <div class="chart-bar india" style="height: 69px;"></div>
+                            </div>
+                            <span class="chart-x-label">Dec</span>
+                        </div>
+                        <div class="chart-column">
+                            <div class="chart-bars">
+                                <div class="chart-bar mexico" style="height: 146px;"></div>
+                                <div class="chart-bar philippines" style="height: 74px;"></div>
+                                <div class="chart-bar india" style="height: 67px;"></div>
+                            </div>
+                            <span class="chart-x-label">Jan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-card reveal">
+                <h3 class="chart-title">Revenue by Agent Type</h3>
+                <div class="static-donut">
+                    <div class="donut-container">
+                        <div class="donut-hole"></div>
+                    </div>
+                    <div class="donut-legend">
+                        <div class="donut-legend-item"><span class="donut-legend-dot strategic"></span> Strategic Retail (45%)</div>
+                        <div class="donut-legend-item"><span class="donut-legend-dot regional"></span> Regional (32%)</div>
+                        <div class="donut-legend-item"><span class="donut-legend-dot independent"></span> Independent (23%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container reveal">
+            <div class="table-header">
+                <h3 class="table-title">Corridor Performance Dashboard</h3>
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    Live Data
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Corridor</th>
+                        <th>Volume (MTD)</th>
+                        <th>Avg Fee</th>
+                        <th>FX Spread</th>
+                        <th>Margin</th>
+                        <th>Change</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><div class="corridor"><span class="corridor-flags">🇺🇸→🇲🇽</span><span class="corridor-name">USA to Mexico</span></div></td>
+                        <td class="mono">$312.4M</td>
+                        <td class="mono">$7.99</td>
+                        <td class="mono">1.8%</td>
+                        <td class="mono">4.2%</td>
+                        <td><span class="trend up">↑ 12.3%</span></td>
+                        <td><span class="badge green">Healthy</span></td>
+                    </tr>
+                    <tr>
+                        <td><div class="corridor"><span class="corridor-flags">🇺🇸→🇵🇭</span><span class="corridor-name">USA to Philippines</span></div></td>
+                        <td class="mono">$156.8M</td>
+                        <td class="mono">$9.99</td>
+                        <td class="mono">2.1%</td>
+                        <td class="mono">5.8%</td>
+                        <td><span class="trend up">↑ 4.7%</span></td>
+                        <td><span class="badge green">Healthy</span></td>
+                    </tr>
+                    <tr>
+                        <td><div class="corridor"><span class="corridor-flags">🇺🇸→🇮🇳</span><span class="corridor-name">USA to India</span></div></td>
+                        <td class="mono">$142.1M</td>
+                        <td class="mono">$5.99</td>
+                        <td class="mono">1.2%</td>
+                        <td class="mono">3.1%</td>
+                        <td><span class="trend down">↓ 8.2%</span></td>
+                        <td><span class="badge yellow">Watch</span></td>
+                    </tr>
+                    <tr>
+                        <td><div class="corridor"><span class="corridor-flags">🇺🇸→🇬🇹</span><span class="corridor-name">USA to Guatemala</span></div></td>
+                        <td class="mono">$89.4M</td>
+                        <td class="mono">$8.99</td>
+                        <td class="mono">2.4%</td>
+                        <td class="mono">5.2%</td>
+                        <td><span class="trend down">↓ 15.1%</span></td>
+                        <td><span class="badge red">Critical</span></td>
+                    </tr>
+                    <tr>
+                        <td><div class="corridor"><span class="corridor-flags">🇺🇸→🇩🇴</span><span class="corridor-name">USA to Dom. Republic</span></div></td>
+                        <td class="mono">$67.2M</td>
+                        <td class="mono">$7.49</td>
+                        <td class="mono">1.9%</td>
+                        <td class="mono">4.6%</td>
+                        <td><span class="trend up">↑ 2.1%</span></td>
+                        <td><span class="badge green">Healthy</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section id="analysis" style="background: var(--light);">
+        <div class="section-header">
+            <span class="section-label reveal">Analysis & Insights</span>
+            <h2 class="section-title reveal">Diagnostic Deep-Dives</h2>
+            <p class="section-subtitle reveal">Identify root causes, performance drivers, and opportunities for optimization</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Analyzed transaction-level data and margin trends</strong> to diagnose why sales dropped or margins changed. Identified root causes like competitor pricing, seasonal patterns, or underperforming locations.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same process: <strong>"Why did Guatemala volume drop 15%?"</strong> → Check competitor pricing, FX rates, agent performance. I've done this exact analysis with petroleum data; methodology is identical.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rec-grid">
+            <div class="rec-card reveal">
+                <div class="rec-header">
+                    <div class="rec-num p1">!</div>
+                    <div class="rec-title">Guatemala Corridor Volume Decline</div>
+                    <span class="badge red">Critical</span>
+                </div>
+                <div class="rec-body">
+                    <div class="rec-metrics">
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Volume Drop</div>
+                            <div class="rec-metric-value" style="color: var(--red)">-15.1%</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Revenue Impact</div>
+                            <div class="rec-metric-value" style="color: var(--red)">-$1.2M</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Duration</div>
+                            <div class="rec-metric-value">6 weeks</div>
+                        </div>
+                    </div>
+                    <div class="rec-rationale">
+                        <strong>1. Competitive Pressure:</strong> Remitly launched $4.99 fee (vs our $8.99) on Jan 15. Their market share increased from 18% to 27%.<br><br>
+                        <strong>2. Agent Performance:</strong> Top 3 California agents (35% of corridor) show 22% decline. Customer complaints about wait times up 40%.<br><br>
+                        <strong>3. FX Rate Gap:</strong> Our spread (2.4%) is 60 bps higher than competitors. At $500 transfer, customers lose $3 more with us.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card reveal">
+                <h3 class="chart-title">Price Elasticity Analysis</h3>
+                <div class="static-bar-chart">
+                    <div class="chart-legend">
+                        <div class="legend-item"><span class="legend-dot mexico"></span> Volume (000s)</div>
+                        <div class="legend-item"><span class="legend-dot india"></span> Revenue ($M)</div>
+                    </div>
+                    <div class="bar-chart-area">
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 130px;"></div>
+                            <span class="chart-x-label">$4.99</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 117px;"></div>
+                            <span class="chart-x-label">$5.99</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 102px;"></div>
+                            <span class="chart-x-label">$6.99</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 90px;"></div>
+                            <span class="chart-x-label">$7.99</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 78px;"></div>
+                            <span class="chart-x-label">$8.99</span>
+                        </div>
+                        <div class="bar-column">
+                            <div class="bar-value" style="height: 66px;"></div>
+                            <span class="chart-x-label">$9.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations Section -->
+    <section id="recommendations">
+        <div class="section-header">
+            <span class="section-label reveal">Pricing Recommendations</span>
+            <h2 class="section-title reveal">Data-Driven Decisions</h2>
+            <p class="section-subtitle reveal">Actionable recommendations to optimize revenue and margin</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Prepared cost estimates and profitability analyses</strong> for pricing decisions. Made recommendations that <strong>improved margins by 15%</strong>. Built scenario models to evaluate changes before implementation.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same framework: <strong>"Lower Guatemala fee by $3"</strong> is identical to <strong>"Reduce diesel margin by 2¢ to match competitor."</strong> Analyze data → Quantify impact → Present recommendation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rec-grid">
+            <div class="rec-card reveal">
+                <div class="rec-header">
+                    <div class="rec-num p1">1</div>
+                    <div class="rec-title">Guatemala Fee Reduction</div>
+                    <div class="rec-impact">+$2.4M/year</div>
+                </div>
+                <div class="rec-body">
+                    <div class="rec-metrics">
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Current Fee</div>
+                            <div class="rec-metric-value">$8.99</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Recommended</div>
+                            <div class="rec-metric-value" style="color: var(--green)">$5.99</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Volume Lift</div>
+                            <div class="rec-metric-value" style="color: var(--green)">+28%</div>
+                        </div>
+                    </div>
+                    <div class="rec-rationale">
+                        <strong>Rationale:</strong> Elasticity analysis shows Guatemala customers are highly price-sensitive (elasticity = -1.8). A $3 fee reduction projects 28% volume increase, more than offsetting per-transaction revenue loss.
+                    </div>
+                </div>
+            </div>
+
+            <div class="rec-card reveal">
+                <div class="rec-header">
+                    <div class="rec-num p2">2</div>
+                    <div class="rec-title">India Tiered Pricing</div>
+                    <div class="rec-impact">+$1.1M/year</div>
+                </div>
+                <div class="rec-body">
+                    <div class="rec-metrics">
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Current</div>
+                            <div class="rec-metric-value">Flat $5.99</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Proposed</div>
+                            <div class="rec-metric-value" style="color: var(--secondary)">Tiered</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Margin Lift</div>
+                            <div class="rec-metric-value" style="color: var(--green)">+0.6%</div>
+                        </div>
+                    </div>
+                    <div class="rec-rationale">
+                        <strong>Proposed:</strong> Under $200: $4.99 | $200-$500: $5.99 | Over $500: $7.99<br><br>
+                        Captures more value from high-amount transfers while staying competitive on small transfers.
+                    </div>
+                </div>
+            </div>
+
+            <div class="rec-card reveal">
+                <div class="rec-header">
+                    <div class="rec-num p3">3</div>
+                    <div class="rec-title">Philippines FX Optimization</div>
+                    <div class="rec-impact">+$680K/year</div>
+                </div>
+                <div class="rec-body">
+                    <div class="rec-metrics">
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Current Spread</div>
+                            <div class="rec-metric-value">2.1%</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Recommended</div>
+                            <div class="rec-metric-value" style="color: var(--green)">2.4%</div>
+                        </div>
+                        <div class="rec-metric">
+                            <div class="rec-metric-label">Vol Impact</div>
+                            <div class="rec-metric-value">-2%</div>
+                        </div>
+                    </div>
+                    <div class="rec-rationale">
+                        Low elasticity to FX spread changes (elasticity = -0.3). We're 40 bps below market average. Modest increase improves margin with minimal volume loss.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A/B Testing Section -->
+    <section id="testing" style="background: var(--light);">
+        <div class="section-header">
+            <span class="section-label reveal">A/B Testing</span>
+            <h2 class="section-title reveal">Test Before You Roll Out</h2>
+            <p class="section-subtitle reveal">Validate pricing changes with controlled experiments</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Developed scenario analyses and test frameworks</strong> to evaluate pricing adjustments before rollout. Tested in select markets, measured results, then decided to expand. <strong>Reduced pricing errors by 40%</strong>.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same test-and-learn approach: <strong>"Test $5.99 fee in California before national rollout"</strong> mirrors <strong>"Test new diesel pricing in Long Island before expanding."</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ab-grid">
+            <div class="ab-card reveal">
+                <div class="ab-header">
+                    <div class="ab-title">🇺🇸→🇬🇹 Guatemala Fee Test</div>
+                    <span class="badge" style="background: rgba(26, 74, 110, 0.1); color: var(--secondary);">Running (Day 18/30)</span>
+                </div>
+                <div class="ab-body">
+                    <div class="ab-variants">
+                        <div class="variant control">
+                            <div class="variant-label">Control (50 Agents)</div>
+                            <div class="variant-row"><span>Fee</span><span>$8.99</span></div>
+                            <div class="variant-row"><span>Transactions</span><span>12,847</span></div>
+                            <div class="variant-row"><span>Revenue</span><span>$115,494</span></div>
+                        </div>
+                        <div class="variant treatment">
+                            <div class="variant-label">Treatment (50 Agents) ↑ Leading</div>
+                            <div class="variant-row"><span>Fee</span><span style="color: var(--green)">$5.99</span></div>
+                            <div class="variant-row"><span>Transactions</span><span style="color: var(--green)">16,412 (+28%)</span></div>
+                            <div class="variant-row"><span>Revenue</span><span>$98,308</span></div>
+                        </div>
+                    </div>
+                    <div class="ab-result running">
+                        <strong>Preliminary:</strong> Treatment shows 28% higher volume. FX revenue is 31% higher due to volume lift. Statistical significance: 94% (needs 95%).
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-card reveal">
+                <div class="ab-header">
+                    <div class="ab-title">🇺🇸→🇮🇳 India Tiered Pricing</div>
+                    <span class="badge green">Completed</span>
+                </div>
+                <div class="ab-body">
+                    <div class="ab-variants">
+                        <div class="variant control">
+                            <div class="variant-label">Control: Flat $5.99</div>
+                            <div class="variant-row"><span>Total Revenue</span><span>$89,420</span></div>
+                            <div class="variant-row"><span>Transactions</span><span>14,928</span></div>
+                            <div class="variant-row"><span>Margin</span><span>3.1%</span></div>
+                        </div>
+                        <div class="variant winner">
+                            <div class="variant-label winner-text">Treatment: Tiered ✓ Winner</div>
+                            <div class="variant-row"><span>Total Revenue</span><span style="color: var(--green)">$97,156 (+8.6%)</span></div>
+                            <div class="variant-row"><span>Transactions</span><span>15,102 (+1.2%)</span></div>
+                            <div class="variant-row"><span>Margin</span><span style="color: var(--green)">3.7%</span></div>
+                        </div>
+                    </div>
+                    <div class="ab-result success">
+                        <strong>✓ Roll out nationally.</strong> Test concluded at 99.2% significance. Approved for Feb 1 launch.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration Section -->
+    <section id="collaboration">
+        <div class="section-header">
+            <span class="section-label reveal">Cross-Functional Work</span>
+            <h2 class="section-title reveal">Strategic Partnership</h2>
+            <p class="section-subtitle reveal">Collaborate with Sales, Finance, Marketing, and Operations</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Partnered cross-functionally with sales, marketing, operations, and finance</strong> to align pricing with business objectives. Responded to pricing requests and coordinated with stakeholders.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same dynamics: <strong>"Can we give Walmart a special rate?"</strong> is identical to <strong>"Can we give this gas station chain a volume discount?"</strong> I've managed these requests before.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card reveal">
+                <div class="team-header">
+                    <div class="team-icon">📈</div>
+                    <div class="team-name">Sales Team</div>
+                </div>
+                <div class="team-desc">Agent pricing, deal support, and competitive responses</div>
+                <div class="team-requests">
+                    <div class="request">
+                        <span class="request-text">Walmart renewal pricing</span>
+                        <span class="badge green">Done</span>
+                    </div>
+                    <div class="request">
+                        <span class="request-text">CVS promotional rate</span>
+                        <span class="badge yellow">In Progress</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card reveal">
+                <div class="team-header">
+                    <div class="team-icon">💰</div>
+                    <div class="team-name">Finance Team</div>
+                </div>
+                <div class="team-desc">Budgeting, forecasting, and P&L impact analysis</div>
+                <div class="team-requests">
+                    <div class="request">
+                        <span class="request-text">Q2 revenue forecast</span>
+                        <span class="badge green">Done</span>
+                    </div>
+                    <div class="request">
+                        <span class="request-text">Guatemala impact model</span>
+                        <span class="badge green">Done</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card reveal">
+                <div class="team-header">
+                    <div class="team-icon">📣</div>
+                    <div class="team-name">Marketing Team</div>
+                </div>
+                <div class="team-desc">Promotions, campaigns, and customer communications</div>
+                <div class="team-requests">
+                    <div class="request">
+                        <span class="request-text">Mother's Day promo</span>
+                        <span class="badge green">Done</span>
+                    </div>
+                    <div class="request">
+                        <span class="request-text">Competitor response</span>
+                        <span class="badge yellow">In Progress</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card reveal">
+                <div class="team-header">
+                    <div class="team-icon">⚙️</div>
+                    <div class="team-name">Operations Team</div>
+                </div>
+                <div class="team-desc">Agent performance, compliance, and execution</div>
+                <div class="team-requests">
+                    <div class="request">
+                        <span class="request-text">Underperforming agents</span>
+                        <span class="badge green">Done</span>
+                    </div>
+                    <div class="request">
+                        <span class="request-text">System update</span>
+                        <span class="badge yellow">In Progress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Section -->
+    <section id="executive" style="background: var(--light);">
+        <div class="section-header">
+            <span class="section-label reveal">Executive Presentation</span>
+            <h2 class="section-title reveal">Leadership Summary</h2>
+            <p class="section-subtitle reveal">Translate complex analyses into compelling narratives</p>
+        </div>
+
+        <div class="exp-box reveal">
+            <div class="exp-box-header">
+                <div class="exp-box-icon">🔗</div>
+                <span class="exp-box-title">How My NSK Experience Applies Here</span>
+            </div>
+            <div class="exp-grid">
+                <div class="exp-col">
+                    <h4>At NSK Petroleum</h4>
+                    <p><strong>Translated complex analyses into clear insights for leadership.</strong> Presented data-backed recommendations at monthly business reviews with performance vs budget, variance explanations, and actions.</p>
+                </div>
+                <div class="exp-col">
+                    <h4>At Western Union</h4>
+                    <p>Same storytelling: <strong>"Here's why Guatemala dropped, here's what we should do, here's the impact"</strong> is the exact narrative structure I used. Different audience, same framework.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="exec-card reveal">
+            <div class="exec-content">
+                <div class="exec-header">
+                    <h3 class="exec-title">📊 Monthly Pricing Review: January 2026</h3>
+                    <span class="exec-date">For SVP Retail Strategy</span>
+                </div>
+                <div class="exec-metrics">
+                    <div class="exec-metric">
+                        <div class="exec-metric-value green">+8.2%</div>
+                        <div class="exec-metric-label">Transaction Volume</div>
+                    </div>
+                    <div class="exec-metric">
+                        <div class="exec-metric-value green">+$2.2M</div>
+                        <div class="exec-metric-label">Revenue vs Plan</div>
+                    </div>
+                    <div class="exec-metric">
+                        <div class="exec-metric-value red">-15.1%</div>
+                        <div class="exec-metric-label">Guatemala Volume</div>
+                    </div>
+                    <div class="exec-metric">
+                        <div class="exec-metric-value gold">3</div>
+                        <div class="exec-metric-label">Active Price Tests</div>
+                    </div>
+                </div>
+                <div class="exec-points">
+                    <h4>Key Points for Leadership</h4>
+                    <div class="exec-point">
+                        <span class="exec-bullet"></span>
+                        <span><strong>Overall strong:</strong> Volume up 8.2% YoY, fee revenue exceeding plan by $2.2M. Mexico and Philippines driving growth.</span>
+                    </div>
+                    <div class="exec-point">
+                        <span class="exec-bullet"></span>
+                        <span><strong>Guatemala needs action:</strong> Volume down 15.1% due to Remitly's $4.99 fee. Recommend $3 reduction, projected to recover 80% of lost volume.</span>
+                    </div>
+                    <div class="exec-point">
+                        <span class="exec-bullet"></span>
+                        <span><strong>India tiered pricing ready:</strong> A/B test concluded at 99.2% significance. Requesting approval for Feb 1 national launch.</span>
+                    </div>
+                    <div class="exec-point">
+                        <span class="exec-bullet"></span>
+                        <span><strong>Decision needed:</strong> Approve Guatemala fee reduction and India tiered rollout. Combined annual impact: +$3.5M revenue.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-name">Seemab Hassan</p>
+        <p>Senior Pricing Analyst Portfolio • January 2026</p>
+    </footer>
+
+    <script>
+        // Throttled Navbar scroll effect using requestAnimationFrame
+        const navbar = document.getElementById('navbar');
+        let ticking = false;
+        let lastScrollY = 0;
+        
+        function updateNavbar() {
+            if (lastScrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            lastScrollY = window.scrollY;
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
